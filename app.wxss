@@ -1,0 +1,116 @@
+page {
+  background: #f4f5f7;
+  color: #1f2329;
+  font-size: 28rpx;
+  line-height: 1.5;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page {
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.04);
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+}
+
+.dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  background: #c9cdd4;
+  flex-shrink: 0;
+}
+
+.dot-on {
+  background: #07c160;
+}
+
+.dot-off {
+  background: #f54a45;
+}
+
+.dot-wait {
+  background: #ff9f0a;
+}
+
+.status-text {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 28rpx;
+  color: #646a73;
+  margin-bottom: 8rpx;
+}
+
+.empty {
+  padding: 60rpx 0;
+  text-align: center;
+  color: #a0a6ae;
+  font-size: 26rpx;
+}
+
+.btn-row {
+  display: flex;
+  margin-top: 24rpx;
+}
+
+.btn-row .btn {
+  flex: 1;
+}
+
+.btn-row .btn + .btn {
+  margin-left: 20rpx;
+}
+
+button.btn {
+  margin: 0;
+  padding: 0 24rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  border-radius: 12rpx;
+  background: #f0f2f5;
+  color: #1f2329;
+}
+
+button.btn::after {
+  border: none;
+}
+
+button.btn.primary {
+  background: #07c160;
+  color: #ffffff;
+}
+
+button.btn.ghost {
+  background: #ffffff;
+  color: #576b95;
+}
+
+button.btn[disabled] {
+  opacity: 0.45;
+}
+
+button.btn.primary[disabled] {
+  background: #07c160;
+  color: #ffffff;
+  opacity: 0.45;
+}

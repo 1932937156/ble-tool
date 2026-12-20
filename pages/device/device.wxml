@@ -1,0 +1,88 @@
+<view class="page">
+  <view class="card">
+    <view class="status-row">
+      <view class="dot {{connected ? 'dot-on' : (connecting ? 'dot-wait' : 'dot-off')}}"></view>
+      <text class="status-text">{{connected ? '已连接' : (connecting ? '连接中…' : '未连接')}}</text>
+    </view>
+    <view class="device-name">{{deviceName}}</view>
+    <view class="device-id">{{deviceId}}</view>
+    <view class="btn-row">
+      <button wx:if="{{!connected}}" class="btn primary" bindtap="onConnect" disabled="{{connecting}}">连接</button>
+      <button wx:else class="btn" bindtap="onDisconnect">断开</button>
+    </view>
+    <view class="error" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+  </view>
+
+  <view class="card" wx:if="{{connected && gattEnabled}}">
+    <view class="info-row">
+      <text class="label">Service</text>
+      <text class="value">{{serviceId}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">Write</text>
+      <text class="value">{{writeUUID}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">Notify</text>
+      <text class="value">{{notifyUUID || '无'}}</text>
+    </view>
+    <view class="info-row">
+      <text class="label">MTU / 分包</text>
+      <text class="value">{{mtu}} / {{chunkSize}} 字节</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{connected && !gattEnabled}}">
+    <view class="info-row">
+      <text class="label">模式</text>
+      <text class="value">仅连接（不发现服务/特征）</text>
+    </view>
+    <view class="info-row">
+      <text class="label">说明</text>
+      <text class="value">当前只验证 发现 → 连接 → 断开；需要 HEX 收发时在 config/ble-config.js 把 discoverGatt 改为 true</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{gattEnabled}}">
+    <view class="list-header">
+      <text>收发日志（{{logs.length}}）</text>
+      <text class="clear" bindtap="onClearLogs">清空</text>
+    </view>
+    <scroll-view class="log-scroll" scroll-y="{{true}}" scroll-into-view="log-bottom" scroll-with-animation="{{true}}">
+      <view class="empty" wx:if="{{logs.length === 0}}">
+        <text>暂无数据</text>
+      </view>
+      <view class="log-line" wx:for="{{logs}}" wx:key="id">
+        <text class="log-time">{{item.time}}</text>
+        <text class="log-dir {{item.dir}}">{{item.dir}}</text>
+        <text class="log-hex" user-select="{{true}}">{{item.hex}}</text>
+        <text class="log-ascii" wx:if="{{item.ascii}}" user-select="{{true}}">{{item.ascii}}</text>
+      </view>
+      <view id="log-bottom" class="log-bottom"></view>
+    </scroll-view>
+  </view>
+
+  <view class="card send-card" wx:if="{{gattEnabled}}">
+    <view class="list-header">
+      <text>发送（HEX）</text>
+    </view>
+    <textarea
+      class="hex-input"
+      placeholder="例如：AA 55 01 00 FF"
+      value="{{input}}"
+      bindinput="onInput"
+      maxlength="-1"
+      auto-height="{{true}}"
+    ></textarea>
+    <view class="quick-row" wx:if="{{quickCommands.length > 0}}">
+      <button
+        class="btn"
+        wx:for="{{quickCommands}}"
+        wx:key="name"
+        data-hex="{{item.hex}}"
+        bindtap="onQuickSend"
+      >{{item.name}}</button>
+    </view>
+    <button class="btn primary send-btn" bindtap="onSend" disabled="{{!connected}}">发送</button>
+  </view>
+</view>

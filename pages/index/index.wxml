@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="card">
+    <view class="status-row">
+      <view class="dot {{adapterReady ? 'dot-on' : 'dot-off'}}"></view>
+      <text class="status-text">{{adapterReady ? '蓝牙可用' : '蓝牙不可用'}}</text>
+    </view>
+    <view class="tip" wx:if="{{!adapterReady}}">
+      <text>{{errorMsg || '请打开手机蓝牙，并允许微信使用蓝牙权限'}}</text>
+      <text class="retry" bindtap="onRetryInit">重新检测</text>
+    </view>
+    <view class="tip" wx:if="{{adapterReady && errorMsg}}">
+      <text>{{errorMsg}}</text>
+    </view>
+    <view class="btn-row">
+      <button wx:if="{{!scanning}}" class="btn primary" bindtap="onStartScan" disabled="{{!adapterReady}}">开始扫描</button>
+      <button wx:else class="btn" bindtap="onStopScan">停止扫描</button>
+      <button wx:if="{{!adapterReady}}" class="btn ghost" bindtap="onOpenBluetoothSetting">打开蓝牙设置</button>
+    </view>
+    <view class="hint" wx:if="{{namePrefix}}">仅显示名称以「{{namePrefix}}」开头的设备</view>
+  </view>
+
+  <view class="card">
+    <view class="list-header">
+      <text>附近设备（{{devices.length}}）</text>
+      <text class="scan-indicator" wx:if="{{scanning}}">扫描中…</text>
+    </view>
+    <view class="empty" wx:if="{{devices.length === 0}}">
+      <text>{{scanning ? '正在搜索附近的 BLE 设备…' : '点击「开始扫描」搜索设备'}}</text>
+    </view>
+    <view
+      class="device-item"
+      wx:for="{{devices}}"
+      wx:key="deviceId"
+      data-id="{{item.deviceId}}"
+      data-name="{{item.name}}"
+      bindtap="onTapDevice"
+    >
+      <view class="device-main">
+        <text class="device-name">{{item.name}}</text>
+        <text class="device-id">{{item.deviceId}}</text>
+      </view>
+      <view class="device-side">
+        <text class="rssi">{{item.rssiText}}</text>
+        <text class="link">连接 ›</text>
+      </view>
+    </view>
+  </view>
+</view>

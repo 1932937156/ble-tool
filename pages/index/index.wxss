@@ -1,0 +1,72 @@
+.tip {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #8a9099;
+  line-height: 1.6;
+}
+
+.retry {
+  color: #576b95;
+  margin-left: 12rpx;
+}
+
+.hint {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #8a9099;
+}
+
+.scan-indicator {
+  color: #07c160;
+  font-size: 24rpx;
+}
+
+.device-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f1f3;
+}
+
+.device-item:last-child {
+  border-bottom: none;
+}
+
+.device-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.device-name {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.device-id {
+  font-size: 22rpx;
+  color: #8a9099;
+  margin-top: 6rpx;
+  word-break: break-all;
+}
+
+.device-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+}
+
+.rssi {
+  font-size: 22rpx;
+  color: #8a9099;
+}
+
+.link {
+  font-size: 26rpx;
+  color: #07c160;
+  margin-top: 8rpx;
+}
